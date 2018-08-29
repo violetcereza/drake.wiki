@@ -22,7 +22,7 @@ plan <- plan_df(
   # At this point, dataset, `reg` and `summary_fun`
   # all refer to a *particular item* from the 
   # expanded list()
-  add_plan(
+  add_to_plan(
     analysis = reg(dataset),
     summaries = summary_fun(dataset, analysis)
   ) %>%
@@ -31,7 +31,7 @@ plan <- plan_df(
   # (in this case `reg`, `analysis`, and `summaries`)
   # are collapsed into a list() containing both permutations
   # of `reg`.
-  add_plan(
+  add_to_plan(
     # Maybe like this? Depending on what you want to do.
     winner = summaries == max(unlist(summaries))
     # `winner` is a logical vector indicating which reg had the
@@ -56,7 +56,7 @@ plan_df <- function(...) {
     map(list) %>%
     as_tibble()
 }
-add_plan <- function(plan, ...) {
+add_to_plan <- function(plan, ...) {
   bind_cols(plan, plan_df(...))
 }
 expand_targets <- function(plan, ...) {
@@ -143,7 +143,7 @@ expanded_plan <- basic_plan %>%
   # At this point, dataset, `reg` and `summary_fun`
   # all refer to a *particular item* from the 
   # expanded list()
-  add_plan(
+  add_to_plan(
     analysis = reg(dataset),
     summaries = summary_fun(dataset, analysis)
   )
@@ -222,7 +222,7 @@ collapsed_plan <- expanded_plan %>%
   # (in this case `reg`, `analysis`, and `summaries`)
   # are collapsed into a list() containing both permutations
   # of `reg`.
-  add_plan(
+  add_to_plan(
     # Maybe like this? Depending on what you want to do.
     winner = summaries == max(unlist(summaries))
     # `winner` is a logical vector indicating which reg had the
