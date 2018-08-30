@@ -1,3 +1,5 @@
+# Example Usage
+
 ```r
 plan <- plan_df(
   # This is all basic stuff that doesn't require
@@ -37,9 +39,16 @@ plan <- plan_df(
     # `winner` is a logical vector indicating which reg had the
     # highest associated summary value.
   )
+
+readd(winner)
+# Error: must specify on which expanded dimensions -- `dataset`, `summary_fun`
+# -- or use all_dim = T
+
+# Pass in a string / symbol of the expanded target, or a literal object? IDK
+readd(winner, dataset = "small", summary_fun = coefficients)
 ```
 
-Semi-functional prototype:
+# Semi-functional prototype
 
 ``` r
 ###########
