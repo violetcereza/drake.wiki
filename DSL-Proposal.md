@@ -130,7 +130,10 @@ basic_plan <- plan_df(
   summary_fun = list(coefficients, residuals)
 )
 
-collect_plan(basic_plan) %>% str()
+collect_plan(basic_plan) %>% View()
+```
+![image](https://user-images.githubusercontent.com/246279/45240945-83d06780-b2b8-11e8-93d5-457530ddeb2d.png)
+```r
 #> Classes 'tbl_df', 'tbl' and 'data.frame':    1 obs. of  5 variables:
 #>  $ small      :List of 1
 #>   ..$ : language simulate(48)
@@ -157,7 +160,10 @@ expanded_plan <- basic_plan %>%
     summaries = summary_fun(dataset, analysis)
   )
 
-collect_plan(expanded_plan) %>% str()
+collect_plan(expanded_plan) %>% View()
+```
+![image](https://user-images.githubusercontent.com/246279/45240887-3ce27200-b2b8-11e8-9671-b9c981f60567.png)
+```r
 #> Classes 'tbl_df', 'tbl' and 'data.frame':    8 obs. of  7 variables:
 #>  $ small      :List of 8
 #>   ..$ : language simulate(48)
